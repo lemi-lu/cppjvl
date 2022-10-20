@@ -20,9 +20,12 @@ add_requires("nlohmann_json v3.10.0")
 add_requires("fmt 8.0.1")
 add_requires("cxxopts v3.0.0")
 add_requires("libressl 3.4.2")
+add_requires("pybind11")
+
+add_requireconfs("pybind11.python", {version = "3.9", override = true})
 
 
-add_packages("opencv", "gtest", "spdlog", "eigen", "nlohmann_json", "fmt", "cxxopts", "libressl")
+add_packages("opencv", "gtest", "spdlog", "eigen", "nlohmann_json", "fmt", "cxxopts", "libressl", "pybind11")
 
 -- config debug level
 -- one of (debug", "info", "warn", "error", off")
@@ -59,71 +62,72 @@ else
 end
 
 -- include dir
-add_includedirs("include/public")
-add_includedirs("include/private")
+add_includedirs("src/include/public")
+add_includedirs("src/include/private")
 
 -- install header files
-add_installfiles("(include/public/*)", {prefixdir = ""})
+add_installfiles("(src/include/public/*)", {prefixdir = ""})
 
 target("jvl")
     set_kind("$(kind)")
 
-    add_files("basic/*.cpp",
-              "blob/*.cpp",
-              "calibration/*.cpp",
-              "caliper/*.cpp",
-              "color/*.cpp",
-              "deeplearning/*.cpp",
-              "file/*.cpp",
-              "fitting/*.cpp",
-              "geometry/*.cpp",
-              "identification/*.cpp",
-              "image_processing/*.cpp",
-              "license/*.cpp",
-              "segmentation/*.cpp",
-              "utils/*.cpp")
+    add_files("src/basic/*.cpp",
+              "src/blob/*.cpp",
+              "src/calibration/*.cpp",
+              "src/caliper/*.cpp",
+              "src/color/*.cpp",
+              "src/deeplearning/*.cpp",
+              "src/file/*.cpp",
+              "src/fitting/*.cpp",
+              "src/geometry/*.cpp",
+              "src/identification/*.cpp",
+              "src/image_processing/*.cpp",
+              "src/license/*.cpp",
+              "src/segmentation/*.cpp",
+              "src/python_binding/*.cpp",
+              "src/utils/*.cpp")
 
     -- license
-    if os.exists("license/README.md") then
-        add_files("license/*.cpp")
+    if os.exists("src/license/README.md") then
+        add_files("src/license/*.cpp")
     else
         if is_plat("windows") then
-            add_files("prebuild/$(host)/$(arch)/release/license/*.obj")
+            add_files("prebuild/$(host)/$(arch)/release/src/license/*.obj")
         else
-            add_files("prebuild/$(host)/$(arch)/release/license/*.o")
+            add_files("prebuild/$(host)/$(arch)/release/src/license/*.o")
         end
     end
 
     -- caliper
-    if os.exists("caliper/README.md") then
-        add_files("caliper/*.cpp")
+    if os.exists("src/caliper/README.md") then
+        add_files("src/caliper/*.cpp")
     else
         if is_plat("windows") then
-            add_files("prebuild/$(host)/$(arch)/release/caliper/*.obj")
+            add_files("prebuild/$(host)/$(arch)/release/src/caliper/*.obj")
         else
-            add_files("prebuild/$(host)/$(arch)/release/caliper/*.o")
+            add_files("prebuild/$(host)/$(arch)/release/src/caliper/*.o")
         end
     end
 
     -- identification
-    if os.exists("identification/README.md") then
-        add_files("identification/*.cpp")
+    if os.exists("src/identification/README.md") then
+        add_files("src/identification/*.cpp")
     else
         if is_plat("windows") then
-            add_files("prebuild/$(host)/$(arch)/release/identification/*.obj")
+            add_files("prebuild/$(host)/$(arch)/release/src/identification/*.obj")
         else
-            add_files("prebuild/$(host)/$(arch)/release/identification/*.o")
+            add_files("prebuild/$(host)/$(arch)/release/src/identification/*.o")
         end
     end
 
     -- matching
-    if os.exists("matching/README.md") then
-        add_files("matching/*.cpp")
+    if os.exists("src/matching/README.md") then
+        add_files("src/matching/*.cpp")
     else
         if is_plat("windows") then
-            add_files("prebuild/$(host)/$(arch)/release/matching/*.obj")
+            add_files("prebuild/$(host)/$(arch)/release/src/matching/*.obj")
         else
-            add_files("prebuild/$(host)/$(arch)/release/matching/*.o")
+            add_files("prebuild/$(host)/$(arch)/release/src/matching/*.o")
         end
     end
 
@@ -135,10 +139,10 @@ target("jvl")
                 obj_ext = "*.obj"
             end
 
-            fs_license = os.files(path.join(target:objectdir(), "license", obj_ext))
-            fs_caliper = os.files(path.join(target:objectdir(), "caliper", obj_ext))
-            fs_identification = os.files(path.join(target:objectdir(), "identification", obj_ext))
-            fs_ma = os.files(path.join(target:objectdir(), "matching", obj_ext))
+            fs_license = os.files(path.join(target:objectdir(), "src/license", obj_ext))
+            fs_caliper = os.files(path.join(target:objectdir(), "src/caliper", obj_ext))
+            fs_identification = os.files(path.join(target:objectdir(), "src/identification", obj_ext))
+            fs_ma = os.files(path.join(target:objectdir(), "src/matching", obj_ext))
             fs_all = table.join(fs_license, fs_caliper, fs_identification, fs_ma)
             for _, filepath in ipairs(fs_all) do
                 out_fp = string.gsub(filepath, path.translate("build/.objs/jvl"), "prebuild")
@@ -162,13 +166,5 @@ target("jvl")
     end)
 
 
-target("test")
-    set_default(false)
-    set_kind("binary")
-    add_files("test/*.cpp")
-    add_files("test/*/*.cpp")
-    add_files("test/*/*/*.cpp")
-    add_deps("jvl")
-
-
-includes("cmd_tools")
+includes("tests")
+includes("tools")

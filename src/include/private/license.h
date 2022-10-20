@@ -39,7 +39,7 @@ extern void create_soft_license(const char *privkey_path, const char *date,
             a = (a * a) % c;\
         }\
         if (res != bbb) {\
-            err = H_ERR_LIC_BADCHECKSUM;\
+            err = -123;\
         }\
     }
 
@@ -49,7 +49,7 @@ extern void create_soft_license(const char *privkey_path, const char *date,
         int ccc;\
         int err = verify_license(m, bbb, &ccc);\
         VERIFY_CODE(ccc, bbb, err);\
-        if (err != H_MSG_OK) {\
+        if (err != 0) {\
             LOG_ERROR("====================================================================================");\
             LOG_ERROR("A valid license was not found for jvl module {} err {}.", m, err);\
             LOG_ERROR("====================================================================================");\
