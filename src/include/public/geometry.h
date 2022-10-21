@@ -28,6 +28,7 @@ struct Line {
     double length() const;
     double angle() const;
     Point foot_point(const Point &pt) const;
+    double distance(const Point &pt) const;
     double x_begin = 0;
     double y_begin = 0;
     double x_end = 0;

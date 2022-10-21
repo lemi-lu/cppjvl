@@ -14,7 +14,7 @@ double Line::length() const {
 }
 
 double Line::angle() const {
-    return atan2(y_end - y_begin, x_end - x_begin);
+    return -atan2(y_end - y_begin, x_end - x_begin);
 }
 
 Point Line::foot_point(const Point &pt) const {
@@ -26,6 +26,11 @@ Point Line::foot_point(const Point &pt) const {
     foot_pt.x = k * (x_end - x_begin) + x_begin;
     foot_pt.y = k * (y_end - y_begin) + y_begin;
     return foot_pt;
+}
+
+double Line::distance(const Point &pt) const {
+    Point ft = foot_point(pt);
+    return cv::norm(cv::Point2f(pt.x, pt.y) - cv::Point2f(ft.x, ft.y));
 }
 
 std::vector<cv::Point2f> RotRect::to_pts() const {
