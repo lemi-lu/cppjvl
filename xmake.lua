@@ -13,7 +13,6 @@ add_rules("mode.debug", "mode.release")
 
 -- add deps
 add_requires("opencv 4.5.3")
-add_requires("gtest 1.11.0")
 add_requires("spdlog v1.9.1")
 add_requires("eigen 3.4.0")
 add_requires("nlohmann_json v3.10.0")
@@ -25,7 +24,7 @@ add_requires("pybind11")
 add_requireconfs("pybind11.python", {version = "3.9", override = true})
 
 
-add_packages("opencv", "gtest", "spdlog", "eigen", "nlohmann_json", "fmt", "cxxopts", "libressl", "pybind11")
+add_packages("opencv", "spdlog", "eigen", "nlohmann_json", "fmt", "cxxopts", "libressl", "pybind11")
 
 -- config debug level
 -- one of (debug", "info", "warn", "error", off")
@@ -35,29 +34,31 @@ else
     add_defines("LOG_LEVEL=\"debug\"")
 end
 
--- add_vectorexts("avx2")
-add_vectorexts("sse2", "sse3", "ssse3")
-
 obj_ext = "*.o"
-if is_plat("windows") then
-    set_optimize("fastest")
-    if is_mode("release") then
-        --  /MP /GS- /Qpar /GL /W0 /Gy /Zc:wchar_t- /Gm- /O2 /Ob2 /sdl- /Zc:inline /fp:fast /fp:except- /errorReport:prompt /GF /WX- /Zc:forScope- /GR- /arch:AVX2 /Gr /Oy /Oi /MT /openmp /std:c++14  /nologo /Ot  /diagnostics:column
-        add_cxflags("/MP", "/Gs-", "/Qpar", "/Gy", "/Gm-",
-        "/fp:fast", "/fp:except-", "/errorReport:prompt", "/GF", "/WX-",
-        "/GR-", "/Gr", "/Oy", "/Oi", "/openmp")
-        add_ldflags("/LTCG:OFF")
-    end
-    obj_ext = "*.obj"
-else
-    if is_mode("release") then
+if is_arch("x86_64", "i386") then
+    -- add_vectorexts("avx2")
+    add_vectorexts("sse2", "sse3", "ssse3")
+
+    if is_plat("windows") then
         set_optimize("fastest")
-        add_cxflags("-fopenmp", "-fPIC")
-        add_ldflags("-fopenmp")
+        if is_mode("release") then
+            --  /MP /GS- /Qpar /GL /W0 /Gy /Zc:wchar_t- /Gm- /O2 /Ob2 /sdl- /Zc:inline /fp:fast /fp:except- /errorReport:prompt /GF /WX- /Zc:forScope- /GR- /arch:AVX2 /Gr /Oy /Oi /MT /openmp /std:c++14  /nologo /Ot  /diagnostics:column
+            add_cxflags("/MP", "/Gs-", "/Qpar", "/Gy", "/Gm-",
+            "/fp:fast", "/fp:except-", "/errorReport:prompt", "/GF", "/WX-",
+            "/GR-", "/Gr", "/Oy", "/Oi", "/openmp")
+            add_ldflags("/LTCG:OFF")
+        end
+        obj_ext = "*.obj"
     else
-        add_ldflags("-rdynamic")
-        add_cxflags("-fopenmp", "-fPIC")
-        add_ldflags("-fopenmp")
+        if is_mode("release") then
+            set_optimize("fastest")
+            add_cxflags("-fopenmp", "-fPIC")
+            add_ldflags("-fopenmp")
+        else
+            add_ldflags("-rdynamic")
+            add_cxflags("-fopenmp", "-fPIC")
+            add_ldflags("-fopenmp")
+        end
     end
 end
 
