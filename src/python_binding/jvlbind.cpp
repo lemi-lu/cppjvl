@@ -74,7 +74,6 @@ PYBIND11_MODULE(libjvl, m) {
         py::class_<FindBase> _find_base(m, "FindBase");
         _find_base.def("set_align", &FindBase::set_align);
         _find_base.def("set_edge_param", &FindBase::set_edge_param);
-        _find_base.def("set_fit_param", &FindBase::set_fit_param);
         _find_base.def_readonly("regions", &FindBase::regions);
 
         py::class_<FindBase::EdgeParam> _edge_param(_find_base, "EdgeParam");
@@ -109,15 +108,25 @@ PYBIND11_MODULE(libjvl, m) {
             .def_readwrite("amplitude", &FindBase::EdgePoint::amplitude)
             .def_readwrite("used", &FindBase::EdgePoint::used);
 
+        py::class_<FindPoint> _find_point(m, "FindPoint", _find_base);
+        _find_point.def(py::init<>());
+        _find_point.def("set_shape_param", &FindPoint::set_shape_param);
+        _find_point.def("run", &FindPoint::run);
+
         py::class_<FindLine> _find_line(m, "FindLine", _find_base);
         _find_line.def(py::init<>());
+        _find_line.def("set_fit_param", &FindLine::set_fit_param);
         _find_line.def("set_shape_param", &FindLine::set_shape_param);
         _find_line.def("run", &FindLine::run);
 
         py::class_<FindCircle> _find_circle(m, "FindCircle", _find_base);
         _find_circle.def(py::init<>());
+        _find_circle.def("set_fit_param", &FindCircle::set_fit_param);
         _find_circle.def("set_shape_param", &FindCircle::set_shape_param);
         _find_circle.def("run", &FindCircle::run);
+
+        py::class_<FindPoint::Result> (_find_point, "Result")
+            .def_readonly("edges", &FindPoint::Result::edges);
 
         py::class_<FindLine::ShapeParam> (_find_line, "ShapeParam")
             .def(py::init<>())
@@ -131,7 +140,6 @@ PYBIND11_MODULE(libjvl, m) {
             .def_readonly("score", &FindLine::Result::score)
             .def_readonly("edges", &FindLine::Result::edges)
             .def_readonly("line", &FindLine::Result::line);
-
 
         py::class_<FindCircle::ShapeParam> (_find_circle, "ShapeParam")
             .def(py::init<>())
