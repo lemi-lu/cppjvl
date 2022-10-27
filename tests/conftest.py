@@ -4,7 +4,12 @@ import platform
 import pytest
 from pathlib import Path
 
-sys.path.append(str(Path(os.path.realpath(__file__)).parent.parent / 'build' / sys.platform / platform.machine() / 'release'))
+system = platform.system().lower()
+machine = platform.machine().lower()
+if system == 'windows':
+    machine = 'x64'
+build_path = Path(os.path.realpath(__file__)).parent.parent / 'build' / system / machine / 'release'
+sys.path.append(str(build_path))
 import libjvl
 
 @pytest.fixture(scope="session")

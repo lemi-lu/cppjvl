@@ -34,6 +34,8 @@ else
     add_defines("LOG_LEVEL=\"debug\"")
 end
 
+add_defines("_USE_MATH_DEFINES")
+
 obj_ext = "*.o"
 if is_arch("x86_64", "i386") then
     -- add_vectorexts("avx2")
@@ -70,6 +72,7 @@ add_includedirs("src/include/private")
 add_installfiles("(src/include/public/*)", {prefixdir = ""})
 
 target("jvl")
+    set_filename("libjvl$(shell python ./tools/script/get_ext.py)")
     set_kind("$(kind)")
 
     add_files("src/basic/*.cpp",
@@ -167,5 +170,17 @@ target("jvl")
     end)
 
 
-includes("tests")
-includes("tools")
+target("license_tool")
+    set_kind("binary")
+    add_files("tools/license_tool/license_tool.cpp")
+
+    -- license
+    if os.exists("src/license/README.md") then
+        add_files("src/license/*.cpp")
+    else
+        if is_plat("windows") then
+            add_files("prebuild/$(host)/$(arch)/release/src/license/*.obj")
+        else
+            add_files("prebuild/$(host)/$(arch)/release/src/license/*.o")
+        end
+    end
