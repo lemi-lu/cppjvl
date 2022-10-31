@@ -43,6 +43,7 @@ PYBIND11_MODULE(libjvl, m) {
             .def("length", &Line::length)
             .def("angle", &Line::angle)
             .def("foot_point", &Line::foot_point)
+            .def("intersection", &Line::intersection)
             .def("distance", &Line::distance)
             .def_readwrite("x_begin", &Line::x_begin)
             .def_readwrite("y_begin", &Line::y_begin)

@@ -28,6 +28,47 @@ Point Line::foot_point(const Point &pt) const {
     return foot_pt;
 }
 
+int Line::intersection(const Line &line, Point &pt) const {
+    double ap1y = y_begin;
+    double ap1x = x_begin;
+    double ap2y = y_end;
+    double ap2x = x_end;
+
+    double bp1y = line.y_begin;
+    double bp1x = line.x_begin;
+    double bp2y = line.y_end;
+    double bp2x = line.x_end;
+
+    //Find components of the first segment
+    double A1 = ap2y - ap1y;
+    double B1 = ap1x - ap2x;
+    double C1 = A1 * ap1x + B1 * ap1y;
+
+    //Find the components of the second segment
+    double A2 = bp2y - bp1y;
+    double B2 = bp1x - bp2x;
+    double C2 = A2 * bp1x + B2 * bp1y;
+
+    double det = A1 * B2 - A2 * B1;
+
+    double Xp = (B2 * C1 - B1 * C2);
+    double Yp = (A1 * C2 - A2 * C1);
+
+    if (det == 0) {
+        pt.x = 0;
+        pt.y = 0;
+        if (Xp == 0 && Yp == 0) {
+            return 1;
+        }
+        return -1;
+    }
+
+    //Calculate the points of interseption
+    pt.x = Xp / det;
+    pt.y = Yp / det;
+    return 0;
+}
+
 double Line::distance(const Point &pt) const {
     Point ft = foot_point(pt);
     return cv::norm(cv::Point2f(pt.x, pt.y) - cv::Point2f(ft.x, ft.y));
