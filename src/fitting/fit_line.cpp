@@ -3,7 +3,6 @@
 #include <opencv2/imgproc.hpp>
 using namespace jvl;
 
-
 FitLine::Result FitLine::run(const std::vector<Point> &pts) {
     sac::ransacModelLine2D line2D;
     line2D.randSeed(m_fit_param.rand_seed);
@@ -57,5 +56,5 @@ FitLine::Result FitLine::run(const std::vector<Point> &pts) {
             }
         }
     }
-    return res; 
+    return res;
 }

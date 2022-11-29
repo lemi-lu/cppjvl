@@ -32,6 +32,8 @@ public:
 
 class FitLine: public FitBase {
 public:
+    FitLine() {}
+
     struct Result {
         double score;
         Line line;
@@ -44,6 +46,8 @@ public:
 
 class FitCircle: public FitBase {
 public:
+    FitCircle() {}
+
     struct Result {
         double score;
         Circle circle;

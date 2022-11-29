@@ -169,10 +169,12 @@ PYBIND11_MODULE(libjvl, m) {
         py::class_<FitBase> _fit_base(m, "FitBase");
         _fit_base.def("set_fit_param", &FitBase::set_fit_param);
 
-        py::class_<FitLine> _fit_line(_fit_base, "FitLine");
+        py::class_<FitLine> _fit_line(m, "FitLine", _fit_base);
+        _fit_line.def(py::init<>());
         _fit_line.def("run", &FitLine::run);
 
-        py::class_<FitCircle> _fit_circle(_fit_base, "FitCircle");
+        py::class_<FitCircle> _fit_circle(m, "FitCircle", _fit_base);
+        _fit_circle.def(py::init<>());
         _fit_circle.def("run", &FitCircle::run);
 
         py::class_<FitLine::Result> (_fit_line, "Result")
