@@ -8,7 +8,7 @@ int main(int argc, char* argv[]) {
     options.add_options()
         ("k,key", "Private Key", cxxopts::value<std::string>())
         ("d,date", "Date limit for license", cxxopts::value<std::string>())
-        ("m,modules", "License modules", cxxopts::value<std::string>()->default_value("fbcmit"))
+        ("m,modules", "License modules", cxxopts::value<std::string>()->default_value("fbcmite"))
         ("f,fingerprint", "Fingerprint", cxxopts::value<std::string>())
         ("o,output", "Output license path", cxxopts::value<std::string>())
         ("h,help", "Print usage")
@@ -32,4 +32,3 @@ int main(int argc, char* argv[]) {
     create_soft_license(key.c_str(), date.c_str(), modules.c_str(), fingerprint.c_str(), output.c_str());
     return 0;
 }
-

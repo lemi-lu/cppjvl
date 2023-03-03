@@ -2,6 +2,8 @@
 #include "finding.h"
 #include "matching.h"
 
+extern int verify_license(int m, int b, int *c);
+
 using namespace jvl;
 
 namespace py = pybind11;
@@ -10,6 +12,8 @@ using namespace pybind11::literals;
 
 PYBIND11_MODULE(libjvl, m) {
         m.doc() = "Jabil Vision Library";
+
+        m.def("verify_license", &verify_license, "license verify");
 
         /******************************************************
         geometry

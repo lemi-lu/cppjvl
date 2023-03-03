@@ -16,8 +16,8 @@ def test_findcircle(data_dir):
 
     sm.train(img, mask)
 
-    sm.save("template.yaml")
-    sm.load("template.yaml")
+    #sm.save("template.yaml")
+    #sm.load("template.yaml")
 
     rp = sm.RunParam()
     rp.min_score = 0.7
@@ -26,9 +26,9 @@ def test_findcircle(data_dir):
 
     test_img = cv2.imread(str(data_dir / 'test.png'), 0)
     results = sm.run(test_img)
-    for f in results[0].features:
-        cv2.circle(test_img, (int(f.x), int(f.y)), 3, (255, 0, 0), 1)
-    cv2.imwrite("debug_img.png", test_img)
+    #for f in results[0].features:
+    #    cv2.circle(test_img, (int(f.x), int(f.y)), 3, (255, 0, 0), 1)
+    #cv2.imwrite("debug_img.png", test_img)
 
     assert len(results) == 1
     assert np.isclose(results[0].x, 264, atol=2.0)

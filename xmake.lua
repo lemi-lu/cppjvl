@@ -28,7 +28,7 @@ end
 add_requires("pybind11")
 -- add_requires("libtorch v1.12.1")
 
-add_requireconfs("pybind11.python", {version = "3.9", override = true})
+add_requireconfs("pybind11.python", {version = "3.8", override = true})
 
 
 add_packages("opencv", "spdlog", "eigen", "nlohmann_json", "fmt", "cxxopts", "libressl", "pybind11")
