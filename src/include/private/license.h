@@ -16,6 +16,8 @@
 #define LM_Deep_Learning_Inference    4
 //'t'
 #define LM_Deep_Learning_Training     5
+//'e'
+#define LM_Edge_Learning              6
 #define MAX_LICENSE_MODULE            32
 
 extern int verify_license(int m, int b, int *c);
@@ -56,4 +58,3 @@ extern void create_soft_license(const char *privkey_path, const char *date,
             exit(err);\
         }\
     }
-

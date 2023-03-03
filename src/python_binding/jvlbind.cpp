@@ -1,5 +1,6 @@
 #include "cvbind.h"
 #include "finding.h"
+#include "matching.h"
 
 using namespace jvl;
 
@@ -104,6 +105,7 @@ PYBIND11_MODULE(libjvl, m) {
             .export_values();
 
         py::class_<FindBase::EdgePoint> (_find_base, "EdgePoint")
+            .def(py::init<>())
             .def_readwrite("x", &FindBase::EdgePoint::x)
             .def_readwrite("y", &FindBase::EdgePoint::y)
             .def_readwrite("amplitude", &FindBase::EdgePoint::amplitude)
@@ -127,6 +129,7 @@ PYBIND11_MODULE(libjvl, m) {
         _find_circle.def("run", &FindCircle::run);
 
         py::class_<FindPoint::Result> (_find_point, "Result")
+            .def(py::init<>())
             .def_readonly("edges", &FindPoint::Result::edges);
 
         py::class_<FindLine::ShapeParam> (_find_line, "ShapeParam")
@@ -137,6 +140,7 @@ PYBIND11_MODULE(libjvl, m) {
             .def_readwrite("num_measures", &FindLine::ShapeParam::num_measures);
 
         py::class_<FindLine::Result> (_find_line, "Result")
+            .def(py::init<>())
             .def_readonly("find", &FindLine::Result::find)
             .def_readonly("score", &FindLine::Result::score)
             .def_readonly("edges", &FindLine::Result::edges)
@@ -150,6 +154,7 @@ PYBIND11_MODULE(libjvl, m) {
             .def_readwrite("num_measures", &FindCircle::ShapeParam::num_measures);
 
         py::class_<FindCircle::Result> (_find_circle, "Result")
+            .def(py::init<>())
             .def_readonly("find", &FindLine::Result::find)
             .def_readonly("score", &FindLine::Result::score)
             .def_readonly("edges", &FindLine::Result::edges)
@@ -178,12 +183,56 @@ PYBIND11_MODULE(libjvl, m) {
         _fit_circle.def("run", &FitCircle::run);
 
         py::class_<FitLine::Result> (_fit_line, "Result")
+            .def(py::init<>())
             .def_readonly("score", &FitLine::Result::score)
             .def_readonly("line", &FitLine::Result::line)
             .def_readonly("used_idxs", &FitLine::Result::used_idxs);
 
         py::class_<FitCircle::Result> (_fit_circle, "Result")
+            .def(py::init<>())
             .def_readonly("score", &FitCircle::Result::score)
             .def_readonly("circle", &FitCircle::Result::circle)
             .def_readonly("used_idxs", &FitCircle::Result::used_idxs);
+
+
+        /******************************************************
+        matching
+        ******************************************************/
+        py::class_<ShapeMatching> _shape_matching(m, "ShapeMatching");
+        _shape_matching.def(py::init<>());
+        _shape_matching.def("load", &ShapeMatching::load);
+        _shape_matching.def("save", &ShapeMatching::save);
+        _shape_matching.def("set_train_param", &ShapeMatching::set_train_param);
+        _shape_matching.def("set_run_param", &ShapeMatching::set_run_param);
+        _shape_matching.def("train", &ShapeMatching::train);
+        _shape_matching.def("run", &ShapeMatching::run);
+
+        py::class_<ShapeMatching::TrainParam> (_shape_matching, "TrainParam")
+            .def(py::init<>())
+            .def_readwrite("down_scale", &ShapeMatching::TrainParam::down_scale)
+            .def_readwrite("max_features", &ShapeMatching::TrainParam::max_features)
+            .def_readwrite("num_levels", &ShapeMatching::TrainParam::num_levels)
+            .def_readwrite("min_contrast", &ShapeMatching::TrainParam::min_contrast)
+            .def_readwrite("contrast", &ShapeMatching::TrainParam::contrast)
+            .def_readwrite("angle_start", &ShapeMatching::TrainParam::angle_start)
+            .def_readwrite("angle_stop", &ShapeMatching::TrainParam::angle_stop)
+            .def_readwrite("scale_min", &ShapeMatching::TrainParam::scale_min)
+            .def_readwrite("scale_max", &ShapeMatching::TrainParam::scale_max);
+
+        py::class_<ShapeMatching::RunParam> (_shape_matching, "RunParam")
+            .def(py::init<>())
+            .def_readwrite("max_numbers", &ShapeMatching::RunParam::max_numbers)
+            .def_readwrite("max_overlap", &ShapeMatching::RunParam::max_overlap)
+            .def_readwrite("use_subpixel", &ShapeMatching::RunParam::use_subpixel)
+            .def_readwrite("min_score", &ShapeMatching::RunParam::min_score);
+
+        py::class_<ShapeMatching::Result> (_shape_matching, "Result")
+            .def(py::init<>())
+            .def_readonly("x", &ShapeMatching::Result::x)
+            .def_readonly("y", &ShapeMatching::Result::y)
+            .def_readonly("angle", &ShapeMatching::Result::angle)
+            .def_readonly("scale", &ShapeMatching::Result::scale)
+            .def_readonly("score", &ShapeMatching::Result::score)
+            .def_readonly("rot_mat", &ShapeMatching::Result::rot_mat)
+            .def_readonly("features", &ShapeMatching::Result::features);
 }

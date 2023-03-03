@@ -6,10 +6,11 @@
 # aten/build/ will stop being cleaned.  So be careful when
 # refactoring this file!
 
-caliper/*
-identification/*
-matching/*
-license/*
+src/caliper
+src/identification
+src/matching
+src/license
+src/edge_learning
 .coverage
 coverage.xml
 .dmypy.json
@@ -200,5 +201,3 @@ pr.diff
 
 # coverage files
 */**/.coverage.*
-
-

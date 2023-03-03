@@ -3,6 +3,10 @@
 
 namespace jvl {
 
+#define PI         3.14159265358979323846
+#define Rad2Deg(x) (180.0 * x / PI)
+#define Deg2Rad(x) (PI * x / 180.0)
+
 struct ReferenceSystem {
     ReferenceSystem() {}
     ReferenceSystem(double _x, double  _y, double _r):
