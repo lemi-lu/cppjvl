@@ -12,7 +12,7 @@ set_warnings("more")
 add_rules("mode.debug", "mode.release")
 
 -- add deps
-add_requires("opencv 4.5.3")
+add_requires("opencv 4.6.0")
 add_requires("spdlog v1.9.1")
 add_requires("eigen 3.4.0")
 add_requires("nlohmann_json v3.10.0")
@@ -28,7 +28,7 @@ end
 add_requires("pybind11")
 -- add_requires("libtorch v1.12.1")
 
-add_requireconfs("pybind11.python", {version = "3.8", override = true})
+add_requireconfs("pybind11.python", {version = "3.9", override = true})
 
 
 add_packages("opencv", "spdlog", "eigen", "nlohmann_json", "fmt", "cxxopts", "libressl", "pybind11")
