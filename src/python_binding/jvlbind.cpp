@@ -1,6 +1,7 @@
 #include "cvbind.h"
 #include "finding.h"
 #include "matching.h"
+#include "el_classifier.h"
 
 extern int verify_license(int m, int b, int *c);
 
@@ -239,4 +240,35 @@ PYBIND11_MODULE(libjvl, m) {
             .def_readonly("score", &ShapeMatching::Result::score)
             .def_readonly("rot_mat", &ShapeMatching::Result::rot_mat)
             .def_readonly("features", &ShapeMatching::Result::features);
+
+        /******************************************************
+        edge_learning
+        ******************************************************/
+        py::class_<ELClassifier> _el_classifier(m, "ELClassifier");
+        _el_classifier.def(py::init<>());
+        _el_classifier.def("set_param", &ELClassifier::set_param);
+        _el_classifier.def("get_param", &ELClassifier::get_param);
+        _el_classifier.def("add", &ELClassifier::add);
+        _el_classifier.def("fit", &ELClassifier::fit);
+        _el_classifier.def("labelset", &ELClassifier::labelset);
+        _el_classifier.def("predict", &ELClassifier::predict);
+        _el_classifier.def("del_class", &ELClassifier::del_class);
+        _el_classifier.def("data_info", &ELClassifier::data_info);
+        _el_classifier.def("save", &ELClassifier::save);
+        _el_classifier.def("load", &ELClassifier::load);
+
+        py::class_<ELClassifier::Param> (_el_classifier, "Param")
+                .def(py::init<>())
+                .def_readwrite("roi", &ELClassifier::Param::roi)
+                .def_readwrite("tfms", &ELClassifier::Param::tfms)
+                .def_readwrite("aug_multi", &ELClassifier::Param::aug_multi)
+                .def_readwrite("img_mean", &ELClassifier::Param::img_mean)
+                .def_readwrite("img_std", &ELClassifier::Param::img_std)
+                .def_readwrite("inp_size", &ELClassifier::Param::inp_size)
+                ;
+
+        py::class_<ELClassifier::Result> (_el_classifier, "Result")
+                .def(py::init<>())
+                .def_readonly("label", &ELClassifier::Result::label)
+                .def_readonly("score", &ELClassifier::Result::score);
 }
